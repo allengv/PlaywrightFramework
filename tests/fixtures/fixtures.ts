@@ -26,7 +26,6 @@ export const test = base.extend<Fixtures>({
 
   pages: async ({ page }, use) => {
     const mypage = createPages(page);
-    console.log('Pages created:', mypage);
     await use(mypage);
   },
 });

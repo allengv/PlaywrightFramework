@@ -1,8 +1,9 @@
 import { RegistrationField } from '../Enums/RegistrationField';
+import { Gender } from '../Enums/Gender';
 import type { RegistrationFormData, RegistrationValidationScenario } from '../Types/RegistrationTypes';
 
 export const validRegistration: RegistrationFormData = {
-  Gender: 'M',
+  Gender: Gender.Male,
   FirstName: 'Test',
   LastName: 'User',
   Email: 'test.user@example.com',

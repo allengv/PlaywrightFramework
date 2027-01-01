@@ -3,7 +3,7 @@ import { test } from './fixtures/fixtures';
 import { validRegistration, validationScenarios } from '../TestData/RegistrationData';
 
 
-test('POM: check registration validation scenarios', async ({ page, pages }) => {
+test('POM: check registration validation scenarios', async ({ pages }) => {
 
   for (const scenario of validationScenarios) {
     await test.step(scenario.name, async () => {

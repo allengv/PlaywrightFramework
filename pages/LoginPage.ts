@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { LoginPageLocator } from '../locators/LoginPageLocator';
+import { step } from '../Utils/step';
 
 export class LoginPage extends BasePage{
  readonly page: Page;
@@ -10,6 +11,7 @@ export class LoginPage extends BasePage{
 
   }
 
+  @step
   async login(email: string, password: string): Promise<void> {
     await this.page.locator(LoginPageLocator.LOGIN_BUTTON).click();
     await this.page.locator(LoginPageLocator.EMAIL_INPUT).fill(email);
@@ -21,6 +23,7 @@ export class LoginPage extends BasePage{
     return this.page.locator(LoginPageLocator.pollAnswer(id));
   }
 
+  @step
   async clickVote(): Promise<void> {
     await this.page.locator(LoginPageLocator.VOTE_BUTTON).click();
   }

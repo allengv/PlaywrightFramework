@@ -3,12 +3,26 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "install:browsers": "playwright install chromium",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
+    "test:list": "playwright test --list",
+    "test:ui": "playwright test --ui",
+    "show-report": "playwright show-report"
+  },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "dotenv": "^18.0.10",
+    "nodemailer": "^11.4.1"
   }
 }

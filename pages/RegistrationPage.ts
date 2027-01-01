@@ -1,13 +1,16 @@
 import type { Locator, Page } from '@playwright/test';
 import { RegistrationPageLocator } from '../locators/RegistrationPageLocator';
 import { RegistrationField } from '../Enums/RegistrationField';
+import { Gender } from '../Enums/Gender';
 import type { RegistrationFieldValue, RegistrationFormData } from '../Types/RegistrationTypes';
+import { step } from '../Utils/step';
 
 export class RegistrationPage {
   constructor(private readonly page: Page) {
     this.page = page;
   }
 
+  @step
   async openRegistrationPage(): Promise<void> {
     await this.page.goto('/register');
   }
@@ -26,7 +29,7 @@ export class RegistrationPage {
     return this.page.locator(RegistrationPageLocator.VERIFICATION_TOKEN);
   }
 
-  genderOption(gender: RegistrationFormData['Gender']): Locator {
+  genderOption(gender: Gender): Locator {
     return this.page.locator(RegistrationPageLocator.genderOption(gender));
   }
 
@@ -34,6 +37,7 @@ export class RegistrationPage {
     return this.page.locator(RegistrationPageLocator.field(name));
   }
 
+  @step
   async fillRegistrationForm(formData: RegistrationFormData): Promise<void> {
     await this.genderOption(formData.Gender).check();
     await this.field(RegistrationField.FirstName).fill(formData.FirstName);
@@ -44,6 +48,7 @@ export class RegistrationPage {
   }
 
 
+  @step
   async clickSubmit(): Promise<void> {
     await this.page.locator(RegistrationPageLocator.SUBMIT_BUTTON).click();
   }

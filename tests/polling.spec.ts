@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 
 import { LoginPageLocator } from '../locators/LoginPageLocator';
 
-test('POM: guest cannot vote in the poll', async ({ page, pages }) => {
+test('POM: guest cannot vote in the poll', async ({ pages }) => {
     await pages.loginPage.launchDemoSite();
     await pages.loginPage.acceptAlert();
     await pages.loginPage.clickVote();

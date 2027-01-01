@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { ProductsPageLocator } from '../locators/ProductsPageLocator';
+import { step } from '../Utils/step';
 
 export class ProductsPage extends BasePage {
   readonly page: Page;
@@ -11,6 +12,7 @@ export class ProductsPage extends BasePage {
   }
 
     
+  @step
   async openApparelAndShoes(): Promise<void> {
     await this.page.locator(ProductsPageLocator.APPAREL_AND_SHOES).first().click();
   }

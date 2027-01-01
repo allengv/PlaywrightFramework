@@ -1,7 +1,9 @@
 import type { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 import type { User } from '../Types/User';
+import type { BillingAddress } from '../Types/BillingAddress';
 import { BillingPageLocator } from '../locators/BillingPageLocator';
+import { step } from '../Utils/step';
 
 
 
@@ -19,7 +21,6 @@ export class BillingPage extends BasePage {
 
     constructor(page: Page) {
         super(page);
-        console.log('Initializing BillingPage');
         this.page = page;
         this.billingAddressFirstName= this.page.locator(BillingPageLocator.FIRST_NAME);
         this.billingAddressLastName= this.page.locator(BillingPageLocator.LAST_NAME);
@@ -33,24 +34,27 @@ export class BillingPage extends BasePage {
     }
 
 
-    async fillBillingAddress(user: User): Promise<void> {
+    @step
+    async fillBillingAddress(user: User, address: BillingAddress): Promise<void> {
     await this.billingAddressFirstName.fill(user.firstName);
     await this.billingAddressLastName.fill(user.lastName);
     await this.billingAddressEmail.fill(user.email);
-    await this.billingAddressCountry.selectOption('Canada');
-    await this.billingAddressState.selectOption('Ontario');
-    await this.billingAddressCity.fill('Toronto');
-    await this.billingAddressAddress1.fill('123 Main St');
-    await this.billingAddressZip.fill('M1A 2B3');
-    await this.billingAddressPhone.fill('1234567890');
+    await this.billingAddressCountry.selectOption(address.country);
+    await this.billingAddressState.selectOption(address.state);
+    await this.billingAddressCity.fill(address.city);
+    await this.billingAddressAddress1.fill(address.address1);
+    await this.billingAddressZip.fill(address.zip);
+    await this.billingAddressPhone.fill(address.phone);
   }
 
+  @step
   async continueCheckoutSteps(count: number): Promise<void> {
     for (let index = 0; index < count; index++) {
       await this.page.locator(BillingPageLocator.CONTINUE).nth(index).click();
     }
   }
 
+  @step
   async confirmOrder(): Promise<void> {
     await this.page.locator(BillingPageLocator.CONFIRM).click();
   }

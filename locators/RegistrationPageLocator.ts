@@ -1,3 +1,5 @@
+import { Gender } from '../Enums/Gender';
+
 export class RegistrationPageLocator {
   static HEADING_ROLE = 'heading' as const;
   static HEADING_NAME = 'Register';
@@ -7,8 +9,8 @@ export class RegistrationPageLocator {
   static FEMALE_GENDER = '#gender-female';
   static SUBMIT_BUTTON = '#register-button';
 
-  static genderOption(gender: 'M' | 'F'): string {
-    return gender === 'M' ? this.MALE_GENDER : this.FEMALE_GENDER;
+  static genderOption(gender: Gender): string {
+    return gender === Gender.Male ? this.MALE_GENDER : this.FEMALE_GENDER;
   }
 
   static field(name: string): string {

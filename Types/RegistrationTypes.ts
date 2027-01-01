@@ -1,7 +1,8 @@
 import type { RegistrationField } from '../Enums/RegistrationField';
+import type { Gender } from '../Enums/Gender';
 
 export type RegistrationFormData = {
-  Gender: 'M' | 'F';
+  Gender: Gender;
   FirstName: string;
   LastName: string;
   Email: string;
